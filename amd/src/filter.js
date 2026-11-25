@@ -35,6 +35,7 @@ define(['core/ajax'], function(Ajax) {
     function BlockState(blockid, config) {
         this.blockid = blockid;
         this.config = config;
+		this.coursetreeid = '';
         this.kursbereich = '';
         this.schulform = '';
         this.fach = '';
@@ -114,7 +115,7 @@ define(['core/ajax'], function(Ajax) {
         var resetBtn = self.block().querySelector('.kf-reset');
         if (resetBtn) {
             resetBtn.addEventListener('click', function() {
-                self.kursbereich = '';
+                self.kursbereich = self.coursetreeid;
                 self.schulform = '';
                 self.fach = '';
                 self.niveaustufe = '';
@@ -147,7 +148,7 @@ define(['core/ajax'], function(Ajax) {
      * @returns {boolean}
      */
     BlockState.prototype.hasActiveFilter = function() {
-        return this.kursbereich !== '' ||
+        return this.kursbereich !== this.coursetreeid ||
                this.schulform !== '' ||
                this.fach !== '' ||
                this.niveaustufe !== '' ||
