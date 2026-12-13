@@ -59,6 +59,7 @@ class tag_courses extends \core\task\scheduled_task {
         $batchsize = (int)(get_config('block_kursfilter', 'ai_batch_size') ?: 20);
         $autoapply = (bool)get_config('block_kursfilter', 'ai_autoapply');
         $enabled = (bool)get_config('block_kursfilter', 'ai_enabled');
+        $coursetreeid = (int)(get_config('block_kursfilter','course_tree_id') ?: 0);
 
         if (!$enabled) {
             mtrace('block_kursfilter tag_courses: KI-Verschlagwortung ist deaktiviert.');
@@ -69,8 +70,9 @@ class tag_courses extends \core\task\scheduled_task {
 
         // Kurse laden, die noch keine KI-Tags haben.
         // Nur oeffentlich sichtbare Kurse; keine Nutzerdaten abgefragt.
+        // Only courses from course_tree_id catedgory and subcategories.
         $sql = "SELECT c.id, c.fullname, c.shortname, c.summary,
-                       cc.name AS categoryname
+                       cc.name AS categoryname, cc.path AS categorypath
                   FROM {course} c
                   JOIN {course_categories} cc ON cc.id = c.category
                  WHERE c.id != :siteid
@@ -95,6 +97,13 @@ class tag_courses extends \core\task\scheduled_task {
         $processed = 0;
 
         foreach ($courses as $course) {
+            // exclude courses outside course tree
+            $segments = explode('/', trim($categorypath, '/'));
+            if (!in_array((string)$categoryid, $segments, true)) {
+                mtrace("block_kursfilter tag_courses: course {$course->id} ({$course->shorname}) - outside course tree.");
+                continue;
+            }
+
             $tags = $connector->suggest_tags(
                 $course->fullname,
                 $course->shortname,
