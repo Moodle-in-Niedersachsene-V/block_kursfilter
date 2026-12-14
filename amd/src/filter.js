@@ -35,7 +35,7 @@ define(['core/ajax'], function(Ajax) {
     function BlockState(blockid, config) {
         this.blockid = blockid;
         this.config = config;
-		this.coursetreeid = '';
+        this.coursetreeid = '';
         this.kursbereich = '';
         this.schulform = '';
         this.fach = '';

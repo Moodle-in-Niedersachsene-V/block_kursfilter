@@ -70,7 +70,7 @@ class tag_courses extends \core\task\scheduled_task {
 
         // Kurse laden, die noch keine KI-Tags haben.
         // Nur oeffentlich sichtbare Kurse; keine Nutzerdaten abgefragt.
-        // Only courses from course_tree_id catedgory and subcategories.
+        // Only courses from course_tree_id category and subcategories.
         $sql = "SELECT c.id, c.fullname, c.shortname, c.summary,
                        cc.name AS categoryname, cc.path AS categorypath
                   FROM {course} c
