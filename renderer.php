@@ -34,8 +34,17 @@ class block_kursfilter_renderer extends plugin_renderer_base {
      * @return string HTML output.
      */
     public function render_block(int $blockid): string {
-        $categories = [['value' => '', 'label' => get_string('filter_all', 'block_kursfilter')]];
-        foreach (core_course_category::make_categories_list('', 0, ' / ') as $id => $name) {
+        // categories are sub categories of the course_tree category
+        $course_tree_id = (int)(get_config('block_kursfilter','course_tree') ?:0 );
+        if ($course_tree_id != 0) {
+            $allcategories = core_course_category::make_categories_list('', 0, ' / ');
+            $othercategories = core_course_category::make_categories_list('', $course_tree_id ,' / ');
+            $course_tree = array_diff_key($allcategories, $othercategories);
+        } else {
+            $course_tree = core_course_category::make_categories_list('', 0 ,' / ');
+        }
+        $categories = [['value' => (string)$course_tree_id, 'label' => get_string('filter_all', 'block_kursfilter')]];
+        foreach ($course_tree as $id => $name) {
             $categories[] = ['value' => (string)$id, 'label' => $name];
         }
 

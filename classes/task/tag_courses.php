@@ -59,10 +59,17 @@ class tag_courses extends \core\task\scheduled_task {
         $autoapply = (bool)get_config('block_kursfilter', 'ai_autoapply');
         $userid = (int)get_admin()->id;
         $courses = self::next_courses((int)get_config('block_kursfilter', 'ai_batch_size') ?: self::DEFAULT_BATCH_SIZE);
-
+        $coursetreeid = get_config('block_kursfilter', 'course_tree_id') ?:0;
         $failed = 0;
         foreach ($courses as $course) {
             try {
+                // exclude courses outside course tree
+                $segments = explode('/', trim($course->categorypath, '/'));
+                if (!in_array((string)$coursetreeid, $segments, true)) {
+                    mtrace("block_kursfilter tag_courses: course {$course->id} ({$course->shortname}) - outside course tree.");
+                    continue;
+                }
+
                 $tags = tag_suggester::suggest($course, $course->categoryname, $userid);
                 $status = self::record_outcome($course, $tags, $autoapply);
                 mtrace("Course {$course->id}: {$status} (" . implode(', ', $tags) . ')');
@@ -90,7 +97,8 @@ class tag_courses extends \core\task\scheduled_task {
         global $DB;
 
         [$publicsql, $params] = \block_kursfilter\course_access::public_course_sql('c');
-        $sql = "SELECT c.id, c.fullname, c.shortname, c.summary, cc.name AS categoryname
+        $sql = "SELECT c.id, c.fullname, c.shortname, c.summary, cc.name AS categoryname,
+                       cc.path AS categorypath
                   FROM {course} c
                   JOIN {course_categories} cc ON cc.id = c.category
              LEFT JOIN {block_kursfilter_tag_suggest} tp ON tp.courseid = c.id
