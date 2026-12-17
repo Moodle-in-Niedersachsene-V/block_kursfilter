@@ -28,14 +28,14 @@ defined('MOODLE_INTERNAL') || die();
 if ($ADMIN->fulltree) {
     $settings->add(new admin_setting_heading(
         'block_kursfilter/course_tree_heading',
-        get_string('settings_course_tree_heading','block_kursfilter'),
-        get_string('settings_course_tree_desc','block_kursfilter')
+        get_string('settings_course_tree_heading', 'block_kursfilter'),
+        get_string('settings_course_tree_desc', 'block_kursfilter')
     ));
     $categories = \core_course_category::make_categories_list();
     $settings->add(new admin_setting_configselect(
         'block_kursfilter/course_tree',
-        get_string('settings_course_tree','block_kursfilter'),
-        get_string('settings_course_tree_desc','block_kursfilter'),
+        get_string('settings_course_tree', 'block_kursfilter'),
+        get_string('settings_course_tree_desc', 'block_kursfilter'),
         0,
         $categories
     ));

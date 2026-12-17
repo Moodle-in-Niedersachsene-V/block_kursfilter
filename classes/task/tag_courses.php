@@ -59,11 +59,11 @@ class tag_courses extends \core\task\scheduled_task {
         $autoapply = (bool)get_config('block_kursfilter', 'ai_autoapply');
         $userid = (int)get_admin()->id;
         $courses = self::next_courses((int)get_config('block_kursfilter', 'ai_batch_size') ?: self::DEFAULT_BATCH_SIZE);
-        $coursetreeid = get_config('block_kursfilter', 'course_tree_id') ?:0;
+        $coursetreeid = get_config('block_kursfilter', 'course_tree_id') ?: 0;
         $failed = 0;
         foreach ($courses as $course) {
             try {
-                // exclude courses outside course tree
+                // Exclude courses outside course tree.
                 $segments = explode('/', trim($course->categorypath, '/'));
                 if (!in_array((string)$coursetreeid, $segments, true)) {
                     mtrace("block_kursfilter tag_courses: course {$course->id} ({$course->shortname}) - outside course tree.");

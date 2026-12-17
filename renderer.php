@@ -34,17 +34,17 @@ class block_kursfilter_renderer extends plugin_renderer_base {
      * @return string HTML output.
      */
     public function render_block(int $blockid): string {
-        // categories are sub categories of the course_tree category
-        $course_tree_id = (int)(get_config('block_kursfilter','course_tree') ?:0 );
-        if ($course_tree_id != 0) {
+        // Categories are sub categories of the course_tree category.
+        $courseTreeId = (int)(get_config('block_kursfilter', 'course_tree') ?: 0 );
+        if ($courseTreeId != 0) {
             $allcategories = core_course_category::make_categories_list('', 0, ' / ');
-            $othercategories = core_course_category::make_categories_list('', $course_tree_id ,' / ');
-            $course_tree = array_diff_key($allcategories, $othercategories);
+            $othercategories = core_course_category::make_categories_list('', $courseTreeId, ' / ');
+            $coursetree = array_diff_key($allcategories, $othercategories);
         } else {
-            $course_tree = core_course_category::make_categories_list('', 0 ,' / ');
+            $coursetree = core_course_category::make_categories_list('', 0, ' / ');
         }
-        $categories = [['value' => (string)$course_tree_id, 'label' => get_string('filter_all', 'block_kursfilter')]];
-        foreach ($course_tree as $id => $name) {
+        $categories = [['value' => (string)$courseTreeId, 'label' => get_string('filter_all', 'block_kursfilter')]];
+        foreach ($coursetree as $id => $name) {
             $categories[] = ['value' => (string)$id, 'label' => $name];
         }
 
