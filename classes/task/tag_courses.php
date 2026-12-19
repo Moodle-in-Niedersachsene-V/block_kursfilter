@@ -65,7 +65,7 @@ class tag_courses extends \core\task\scheduled_task {
             try {
                 // Exclude courses outside course tree.
                 $segments = explode('/', trim($course->categorypath, '/'));
-                if (!in_array((string)$coursetreeid, $segments, true)) {
+                if ($coursetreeid != 0 && !in_array((string)$coursetreeid, $segments, true)) {
                     mtrace("block_kursfilter tag_courses: course {$course->id} ({$course->shortname}) - outside course tree.");
                     continue;
                 }
