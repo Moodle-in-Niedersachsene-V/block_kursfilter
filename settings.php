@@ -31,7 +31,8 @@ if ($ADMIN->fulltree) {
         get_string('settings_course_tree_heading', 'block_kursfilter'),
         get_string('settings_course_tree_desc', 'block_kursfilter')
     ));
-    $categories = \core_course_category::make_categories_list();
+    $categories = [0 => get_string('filter_all', 'block_kursfilter')]
+                    + \core_course_category::make_categories_list();
     $settings->add(new admin_setting_configselect(
         'block_kursfilter/course_tree',
         get_string('settings_course_tree', 'block_kursfilter'),
